@@ -1,2 +1,10 @@
+const express = require('express')
+const app = express()
+const PORT = 3000
+app.get('/', function (req, res) {
+  res.send('Hello World')
+})
 
-console.log("Hello the world !!");
+app.listen(PORT, ()=>{
+  console.log(`Notre Application est demarre sur http://localhost:${PORT}`)
+})

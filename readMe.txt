@@ -1,5 +1,9 @@
 Initialisation du projet
 
-Taper Node app.js
+>> Node app.js
 
 output << Hello the world !!
+
+Install Express js
+
+>> npm install express
