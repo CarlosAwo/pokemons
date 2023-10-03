@@ -19,3 +19,7 @@ nodemon installation
   To use nodemon, replace the word node on the command line when executing your script.
 
 >> npm install --save-dev nodemon
+
+Mise En Place de quelques EndPoints 
+
+>> Stockage des donnes static
