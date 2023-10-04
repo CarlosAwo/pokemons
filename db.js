@@ -109,4 +109,19 @@ const pokemons = [
   }
 ];
    
-module.exports = pokemons
+function generateNextPokemonId(){
+  ids = pokemons.map((pok)=> pok.id )
+  nextPokId = Math.max(...ids) + 1
+  return nextPokId
+}
+
+function addPokemon(data){
+  let id = generateNextPokemonId()
+  let createdAt = new Date
+  let pokemon = Object.assign({id: pokemons.length + 1}, data, {created: new Date()})
+  pokemons.push(pokemon)
+  return pokemon
+}
+exports.pokemons = pokemons
+exports.addPokemon = addPokemon
+exports.generateNextPokemonId = generateNextPokemonId
