@@ -1,14 +1,11 @@
 const express = require('express')
+const morgan = require('morgan')
 const pokemons = require('./db')
 const { success } = require('./helpers')
 const app = express()
 const PORT = 3000
-const logger = (req, res, next) => {
-  console.log(`URL: ${req.url}`)
-  next()
-}
 
-app.use(logger)
+app.use(morgan('dev'))
 app.get('/', function (req, res) {
   res.send('Hello World !!')
 })
