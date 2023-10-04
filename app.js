@@ -1,11 +1,15 @@
 const express = require('express')
+const favicon = require('serve-favicon')
 const morgan = require('morgan')
 const pokemons = require('./db')
 const { success } = require('./helpers')
 const app = express()
 const PORT = 3000
 
-app.use(morgan('dev'))
+app
+  .use(morgan('dev'))
+  .use(favicon( __dirname + '/public/favicons/16x16.png'))
+
 app.get('/', function (req, res) {
   res.send('Hello World !!')
 })

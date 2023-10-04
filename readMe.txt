@@ -1,6 +1,6 @@
 A Revoir
 
-MiddleWare: 1h45 + 10min
+MiddleWare: 1h45 + 2h08
 Les differents types de MiddleWare en express 
 
 Initialisation du projet
@@ -44,4 +44,7 @@ dans le contexte des applications web et des serveurs web.
 Morgan MiddleWare Installation 
 
 HTTP request logger middleware for node.js
+
+
+STOP 2h10
 
