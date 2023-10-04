@@ -1,5 +1,6 @@
 const express = require('express')
 const pokemons = require('./db')
+const { success } = require('./helpers')
 const app = express()
 const PORT = 3000
 
@@ -9,12 +10,13 @@ app.get('/', function (req, res) {
 
 app.get('/api/v1/pokemons/:id', function (req, res) {
   let pokemon = pokemons.find((pokemon) =>  pokemon.id == req.params.id )
-
-  res.send(`You requested the pokemon: ${pokemon.name}`)
+  let message = "le Pokemon recherche a bien ete trouve"
+  res.json( success(message, pokemon) )
 })
 
 app.get('/api/v1/pokemons/', function (req, res) {
-  res.send(`Actual Pokemons are count to: ${pokemons.length}`)
+  let message = "La liste des Pokemons a bien ete recupere"
+  res.json( success(message, pokemons) )
 })
 
 app.listen(PORT, ()=>{

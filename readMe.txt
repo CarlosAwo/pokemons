@@ -23,3 +23,15 @@ nodemon installation
 Mise En Place de quelques EndPoints 
 
 >> Stockage des donnes static
+
+Mise En Place des helpers, Gestion
+des reponses sous format JSON 
+
+qu'est -ce que le type Mime ??
+
+Les "types MIME" (Multipurpose Internet Mail Extensions) 
+sont utilisés pour classer différents types de fichiers 
+de données sur Internet. En programmation, 
+les types MIME sont couramment utilisés pour 
+déterminer comment traiter les données entrantes, en particulier 
+dans le contexte des applications web et des serveurs web.
