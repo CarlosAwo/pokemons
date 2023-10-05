@@ -48,3 +48,7 @@ HTTP request logger middleware for node.js
 
 STOP 2h10
 
+Decouverte et Installation de L'ORM sequelize et du driver postgres sql 
+Mise En place de la Connextion a la base de donnee 
+
+NB: Vous devez cree la base de donnes pokedex

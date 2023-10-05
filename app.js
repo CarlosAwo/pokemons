@@ -1,6 +1,7 @@
 const express = require('express')
 const favicon = require('serve-favicon')
 const bodyParser = require('body-parser')
+const { Sequelize } = require('sequelize');
 const morgan = require('morgan')
 const { generateNextPokemonId } = require('./db')
 let { pokemons } = require('./db')
@@ -58,3 +59,12 @@ app.delete('/api/v1/pokemons/:id', function (req, res) {
 app.listen(PORT, () => {
   console.log(`Notre Application est bien demarre sur http://localhost:${PORT}`)
 })
+
+const sequelize = new Sequelize('pokedex', 'ruto', 'toru', {
+  host: 'localhost',
+  dialect:  "postgres"
+});
+
+sequelize.authenticate() 
+  .then(() => {console.log("Connexion Etablie")})
+  .catch((error) => {console.log(`Erreur: ${error}`)})
