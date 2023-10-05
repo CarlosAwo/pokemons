@@ -2,7 +2,8 @@ const express = require('express')
 const favicon = require('serve-favicon')
 const bodyParser = require('body-parser')
 const morgan = require('morgan')
-const { addPokemon, pokemons, generateNextPokemonId } = require('./db')
+const { generateNextPokemonId } = require('./db')
+let { pokemons } = require('./db')
 const { success } = require('./helpers')
 const app = express()
 const PORT = 3000
@@ -29,9 +30,29 @@ app.get('/api/v1/pokemons/', function (req, res) {
 })
 
 app.post('/api/v1/pokemons/', function (req, res) {
-  let pokemon = addPokemon(req.body)
-  let message = `Pokemon ${pokemon.name} created successfully`
-  res.json( success(message, pokemon) )
+  let id = generateNextPokemonId(pokemons)
+  let pokemonCreated = Object.assign({id: id}, req.body, {created: new Date()})
+  pokemons.push(pokemonCreated)
+  let message = `Pokemon ${pokemonCreated.name} created successfully`
+  res.json( success(message, pokemonCreated) )
+})
+
+app.patch('/api/v1/pokemons/:id', function (req, res) {
+  let id = req.params.id
+  let pokemon = pokemons.find((pok) =>  pok.id == id )
+  let pokemonUpdated = Object.assign({...pokemon}, req.body)
+  pokemons = pokemons.map((pok) => {
+    return pok.id == id ? pokemonUpdated : pok
+  })
+  let message = `Pokemon ${pokemonUpdated.name} updated successfully`
+  res.json( success(message, pokemonUpdated) )
+})
+
+app.delete('/api/v1/pokemons/:id', function (req, res) {
+  let pokemonDeleted = pokemons.find((pokemon) =>  pokemon.id == req.params.id )
+  pokemons = pokemons.filter((pokemon) =>  pokemon.id != pokemonDeleted.id)
+  let message = `le Pokemon ${pokemonDeleted.name} a bien ete supprime`
+  res.json( success(message, pokemonDeleted) )
 })
 
 app.listen(PORT, () => {
