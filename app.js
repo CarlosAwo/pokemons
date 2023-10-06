@@ -1,10 +1,11 @@
 const express = require('express')
 const favicon = require('serve-favicon')
 const bodyParser = require('body-parser')
-const { Sequelize } = require('sequelize');
+const { Sequelize, DataTypes } = require('sequelize');
+const PokemonModel = require('./src/models/pokemons');
+let { pokemons } = require('./db')
 const morgan = require('morgan')
 const { generateNextPokemonId } = require('./db')
-let { pokemons } = require('./db')
 const { success } = require('./helpers')
 const app = express()
 const PORT = 3000
@@ -62,9 +63,25 @@ app.listen(PORT, () => {
 
 const sequelize = new Sequelize('pokedex', 'ruto', 'toru', {
   host: 'localhost',
-  dialect:  "postgres"
+  dialect:  "postgres",
+  logging: false
 });
-
+const Pokemon = PokemonModel(sequelize, DataTypes)
 sequelize.authenticate() 
   .then(() => {console.log("Connexion Etablie")})
   .catch((error) => {console.log(`Erreur: ${error}`)})
+
+sequelize.sync({force: true})
+  .then( ()=> {
+    pokemons.forEach(pok => {
+      Pokemon.create({
+        name: pok.name,
+        hp: pok.hp,
+        cp: pok.cp,
+        picture: pok.picture,
+        types: pok.types.join()
+      }).then((rsp)=>{console.log(`RESPONSE: ${JSON.stringify(rsp)}`)})  
+    });
+
+    console.log("La base de donnee a ete bien synchronise")
+  })
