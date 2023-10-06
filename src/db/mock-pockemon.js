@@ -108,12 +108,5 @@ var pokemons = [
    created: new Date()
   }
 ];
-   
-function generateNextPokemonId(pokemons){
-  ids = pokemons.map((pok)=> pok.id )
-  nextPokId = Math.max(...ids) + 1
-  return nextPokId
-}
 
 exports.pokemons = pokemons
-exports.generateNextPokemonId = generateNextPokemonId

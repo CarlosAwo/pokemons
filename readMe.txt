@@ -53,4 +53,8 @@ Mise En place de la Connextion a la base de donnee
 
 NB: Vous devez cree la base de donnes pokedex
 
-Mise en Place de la connexion a la db
+Mise en Place de la connexion a la db postgres 
+
+Reprise des actions CRUD avec une base de donnes dynamique
+
+
