@@ -23,7 +23,7 @@ const initDb = () => {
           hp: pok.hp,
           cp: pok.cp,
           picture: pok.picture,
-          types: pok.types.join()
+          types: pok.types
         }).then((rsp)=>{/*console.log(`RESPONSE: ${JSON.stringify(rsp)}`)*/})  
       });
   

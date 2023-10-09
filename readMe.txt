@@ -58,3 +58,36 @@ Mise en Place de la connexion a la db postgres
 Reprise des actions CRUD avec une base de donnes dynamique
 
 
+Sequelize Getter and Setters
+
+Getters
+Getters will be called automatically when the attribute is read, be it through model.get('attribute'), or model.attribute.
+The only exception is model.getDataValue('attribute'), which will return the raw value of the attribute, without calling the getter.
+
+class User extends Model {
+  @Attribute(DataTypes.STRING)
+  @NotNull
+  get username(): string {
+    return this.getDataValue('username').toUpperCase();
+  }
+}
+
+const user = User.build({ username: 'SuperUser123' });
+
+// This will call the getter
+console.log(user.username); // 'SUPERUSER123'
+
+// This will not call the getter
+console.log(user.getDataValue('username')); // 'SuperUser123'
+
+Setters
+Setters will be called automatically when the attribute is set, be it through model.set('attribute', value), or model.attribute = value.
+The only exception is model.setDataValue('attribute', value), which will set the raw value of the attribute, without calling the setter.
+
+class User extends Model {
+  @Attribute(DataTypes.STRING)
+  @NotNull
+  set username(value: string) {
+    this.setDataValue('username', value.toUpperCase());
+  }
+}
