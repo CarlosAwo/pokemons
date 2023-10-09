@@ -21,13 +21,18 @@ app.get('/', function (req, res) {
   res.send(`Hello The World !!!`)
 })
 
+// Nos Points de Terminaisons
 require("./src/routes/findAllPokemons")(app)
 require("./src/routes/createPokemon")(app)
 require("./src/routes/findPokemonByPk")(app)
 require("./src/routes/updatePokemon")(app)
 require("./src/routes/deletePokemon")(app)
 
+// La gestion d'erreurs internal server Error
+require("./src/routes/internalServerError")(app)
 
+// La gestion d'erreurs 404
+require("./src/routes/notFound")(app)
 
 app.listen(PORT, () => {
   console.log(`Notre Application est bien demarre sur http://localhost:${PORT}`)
