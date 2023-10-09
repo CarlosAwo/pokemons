@@ -91,3 +91,10 @@ class User extends Model {
     this.setDataValue('username', value.toUpperCase());
   }
 }
+
+Sequelize Validations
+Sequelize is an Object-Relational Mapping (ORM) library for Node.js that
+ provides various features for working with relational databases. 
+Sequelize includes a powerful validation system that allows you to define and enforce 
+constraints on the data you store in your database. These validations help ensure data 
+integrity and consistency. Here are some common Sequelize validations you can use:
