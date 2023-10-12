@@ -1,7 +1,8 @@
 const { Pokemon } = require("../db/sequelize")
+const auth = require('../../auth/auth')
 
 module.exports = (app) => {
-  app.get("/api/v1/pokemons", (req, res) => {
+  app.get("/api/v1/pokemons", auth, (req, res) => {
     Pokemon.findAll()
     .then((pokemons) => {
       message = `Nous avons trouve ${pokemons.length} pokemons`

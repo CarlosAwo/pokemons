@@ -7,8 +7,6 @@ const sequelize = require("./src/db/sequelize")
 const app = express()
 const PORT = 3000
 
-
-
 app
   .use(morgan('dev'))
   .use(favicon( __dirname + '/public/favicons/16x16.png'))
@@ -22,6 +20,7 @@ app.get('/', function (req, res) {
 })
 
 // Nos Points de Terminaisons
+require("./src/routes/login")(app)
 require("./src/routes/findAllPokemons")(app)
 require("./src/routes/createPokemon")(app)
 require("./src/routes/findPokemonByPk")(app)
@@ -30,7 +29,6 @@ require("./src/routes/deletePokemon")(app)
 
 // La gestion d'erreurs internal server Error
 require("./src/routes/internalServerError")(app)
-
 // La gestion d'erreurs 404
 require("./src/routes/notFound")(app)
 

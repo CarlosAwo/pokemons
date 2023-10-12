@@ -1,6 +1,13 @@
 const { Sequelize, DataTypes } = require('sequelize');
 const PokemonModel = require('../models/pokemons');
+const UserModel = require('../models/users');
 let { pokemons } = require('./mock-pockemon')
+const bcrypt = require('bcrypt');
+const saltRounds = 10
+let DEFAULT_USER = {
+  name: 'pikachu',
+  password: 'pikachu'
+}
 
 const sequelize = new Sequelize('pokedex', 'ruto', 'toru', {
   host: 'localhost',
@@ -13,6 +20,7 @@ sequelize.authenticate()
   .catch((error) => {console.log(`Erreur: ${error}`)})
 
 const Pokemon = PokemonModel(sequelize, DataTypes)
+const User = UserModel(sequelize, DataTypes)
 
 const initDb = () => {
   return sequelize.sync({force: true})
@@ -26,11 +34,18 @@ const initDb = () => {
           types: pok.types
         }).then((rsp)=>{/*console.log(`RESPONSE: ${JSON.stringify(rsp)}`)*/})  
       });
+
+      bcrypt.hash(DEFAULT_USER.password, saltRounds)
+      .then( (hashedPassword) => {
+        DEFAULT_USER.password = hashedPassword
+        User.create(DEFAULT_USER)
+        .then( (rsp)=>{console.log(`RESPONSE: ${JSON.stringify(rsp)}`)})
+      })
   
       console.log("La base de donnee a ete bien synchronise")
     })
 }
 
 module.exports = {
-  initDb, Pokemon
+  initDb, Pokemon, User
 }

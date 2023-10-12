@@ -98,3 +98,5 @@ Sequelize is an Object-Relational Mapping (ORM) library for Node.js that
 Sequelize includes a powerful validation system that allows you to define and enforce 
 constraints on the data you store in your database. These validations help ensure data 
 integrity and consistency. Here are some common Sequelize validations you can use:
+
+5h39:40
