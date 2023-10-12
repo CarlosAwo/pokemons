@@ -9,11 +9,16 @@ let DEFAULT_USER = {
   password: 'pikachu'
 }
 
-const sequelize = new Sequelize('pokedex', 'ruto', 'toru', {
-  host: 'localhost',
-  dialect:  "postgres",
-  logging: false
-});
+const sequelize = new Sequelize(
+  process.env.DATABASE_NAME, 
+  process.env.DATABASE_USER_NAME, 
+  process.env.DATABASE_USER_PASSWORD, 
+  {
+    host: process.env.DATABASE_URL,
+    dialect:  "postgres",
+    logging: false
+  }
+);
 
 sequelize.authenticate() 
   .then(() => {console.log("Connexion Etablie")})

@@ -1,4 +1,4 @@
-let privateKey = require('./private_key');
+let privateKey = process.env.PRIVATE_KEY;
 const jwt = require('jsonwebtoken');
 
 module.exports = (req, res, next) => {

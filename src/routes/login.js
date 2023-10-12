@@ -1,6 +1,6 @@
 const { User } = require("../db/sequelize")
 const bcrypt = require('bcrypt');
-let privateKey = require('../../auth/private_key');
+let privateKey = process.env.PRIVATE_KEY;
 const jwt = require('jsonwebtoken');
 
 module.exports = (app) => {

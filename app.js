@@ -1,5 +1,6 @@
 const express = require('express')
 const favicon = require('serve-favicon')
+require('dotenv').config()
 const bodyParser = require('body-parser')
 const morgan = require('morgan')
 const { success } = require('./helpers')
