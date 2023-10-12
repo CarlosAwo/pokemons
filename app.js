@@ -17,7 +17,13 @@ app
 sequelize.initDb()
 
 app.get('/', function (req, res) {
-  res.send(`Hello The World !!!`)
+  res.json({
+    var1: process.env.PRIVATE_KEY,
+    var2: process.env.DATABASE_URL,
+    var3: process.env.DATABASE_NAME,
+    var4: process.env.DATABASE_USER_NAME,
+    var5: process.env.DATABASE_USER_PASSWORD
+  })
 })
 
 // Nos Points de Terminaisons
