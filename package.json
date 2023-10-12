@@ -4,7 +4,8 @@
   "description": "An Awesome API Rest To handle Pokemons",
   "main": "app.js",
   "scripts": {
-    "start": "nodemon app.js"
+    "dev": "NODE_ENV=development nodemon app.js", 
+    "start": "NODE_ENV=production node app.js" 
   },
   "author": "Carlos",
   "license": "ISC",

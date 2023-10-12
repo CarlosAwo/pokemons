@@ -8,18 +8,30 @@ let DEFAULT_USER = {
   name: 'pikachu',
   password: 'pikachu'
 }
+let sequelize = null
+if (process.env.NODE_ENV == 'production') {
+  sequelize = new Sequelize(
+    'postgres://pokedex_mjf8_user:PjnPAOiERb5rNFD1Js0KaTLvvp2FjaZD@dpg-ckjv69ukpues73ccjf0g-a.oregon-postgres.render.com/pokedex_mjf8', // Use the DATABASE_URL environment variable for the connection URL
+    {
+      dialect: 'postgres',
+      logging: false,
+      ssl: true
+    }
+  );
+}
+else if(process.env.NODE_ENV == 'development' ) {
+  sequelize = new Sequelize(
+    process.env.DATABASE_NAME, 
+    process.env.DATABASE_USER_NAME, 
+    process.env.DATABASE_USER_PASSWORD, 
+    {
+      host: process.env.DATABASE_URL,
+      dialect:  "postgres",
+      logging: false
+    }
+  );
 
-const sequelize = new Sequelize(
-  process.env.DATABASE_NAME, 
-  process.env.DATABASE_USER_NAME, 
-  process.env.DATABASE_USER_PASSWORD, 
-  {
-    host: process.env.DATABASE_URL,
-    dialect:  "postgres",
-    logging: false
-  }
-);
-
+}
 sequelize.authenticate() 
   .then(() => {console.log("Connexion Etablie")})
   .catch((error) => {console.log(`Erreur: ${error}`)})

@@ -19,6 +19,7 @@ sequelize.initDb()
 app.get('/', function (req, res) {
   res.json({
     var1: process.env.PRIVATE_KEY,
+    var6: process.env.NODE_ENV,
     var2: process.env.DATABASE_URL,
     var3: process.env.DATABASE_NAME,
     var4: process.env.DATABASE_USER_NAME,
