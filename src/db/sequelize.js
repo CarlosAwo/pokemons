@@ -11,7 +11,7 @@ let DEFAULT_USER = {
 let sequelize = null
 if (process.env.NODE_ENV == 'production') {
   sequelize = new Sequelize(
-    'postgres://pokedex_mjf8_user:PjnPAOiERb5rNFD1Js0KaTLvvp2FjaZD@dpg-ckjv69ukpues73ccjf0g-a.oregon-postgres.render.com/pokedex_mjf8', // Use the DATABASE_URL environment variable for the connection URL
+    'postgres://pokedex_mjf8_user:PjnPAOiERb5rNFD1Js0KaTLvvp2FjaZD@dpg-ckjv69ukpues73ccjf0g-a/pokedex_mjf8', // Use the DATABASE_URL environment variable for the connection URL
     {
       dialect: 'postgres',
       logging: false,
