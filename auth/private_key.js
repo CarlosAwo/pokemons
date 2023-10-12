@@ -1,0 +1,1 @@
+module.exports = "MY_CUSTOM_PRIVATE_KEY"
