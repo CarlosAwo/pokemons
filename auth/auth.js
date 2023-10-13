@@ -16,8 +16,7 @@ module.exports = (req, res, next) => {
       message = 'Invalid Bearer Token'
       return res.status(401).json({ message })
     }
-    message = 'uthentication token in request header'
-    return res.status(200).json({ message: req.body.userId })
+    next();
   });
 
 
