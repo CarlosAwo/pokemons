@@ -2,14 +2,12 @@ const express = require('express')
 const favicon = require('serve-favicon')
 require('dotenv').config()
 const bodyParser = require('body-parser')
-const morgan = require('morgan')
 const { success } = require('./helpers')
 const sequelize = require("./src/db/sequelize")
 const app = express()
 const PORT = 3000
 
 app
-  .use(morgan('dev'))
   .use(favicon( __dirname + '/public/favicons/16x16.png'))
   .use(bodyParser.json())
   .use(bodyParser.urlencoded({ extended: false }))
