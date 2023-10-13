@@ -7,7 +7,13 @@ const sequelize = require("./src/db/sequelize")
 const app = express()
 const PORT = 3000
 
+if (process.env.NODE_ENV === 'development') {
+  const morgan = require('morgan');
+  app.use(morgan('dev'));
+}
+
 app
+  .use(morgan('dev'))
   .use(favicon( __dirname + '/public/favicons/16x16.png'))
   .use(bodyParser.json())
   .use(bodyParser.urlencoded({ extended: false }))
