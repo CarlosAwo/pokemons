@@ -13,7 +13,6 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 app
-  .use(morgan('dev'))
   .use(favicon( __dirname + '/public/favicons/16x16.png'))
   .use(bodyParser.json())
   .use(bodyParser.urlencoded({ extended: false }))
